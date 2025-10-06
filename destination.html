@@ -1,0 +1,1335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Destinations - WanderWave</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="destination.css">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="animated-bg"></div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="logo">WanderWave</div>
+        <input type="checkbox" id="mobile-menu-toggle" class="mobile-menu-toggle">
+        <label for="mobile-menu-toggle" class="mobile-menu">
+            <i class="fas fa-bars"></i>
+        </label>
+        <div class="menu-overlay"></div>
+        <nav class="nav-container">
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="destination.html" class="active">Destinations</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li class="mobile-only"><a href="bookings.html">My Bookings</a></li>
+            </ul>
+        </nav>
+    </header>
+
+
+    <!-- Destinations Hero Section -->
+    <section class="destinations-hero">
+        <h1>Explore Amazing Destinations</h1>
+        <p>Discover incredible places across India with eco-friendly travel options and authentic local experiences</p>
+    </section>
+
+    <!-- Destination Filters -->
+    <div class="container">
+        <div class="destination-filters">
+            <div class="filter-tabs">
+                <div class="filter-tab active" data-category="all" data-filter="all">
+                    <i class="fas fa-globe"></i>
+                    All Destinations
+                </div>
+                <div class="filter-tab" data-category="beaches" data-filter="beaches">
+                    <i class="fas fa-umbrella-beach"></i>
+                    Beaches
+                </div>
+                <div class="filter-tab" data-category="mountains" data-filter="mountains">
+                    <i class="fas fa-mountain"></i>
+                    Mountains
+                </div>
+                <div class="filter-tab" data-category="cultural" data-filter="cultural">
+                    <i class="fas fa-landmark"></i>
+                    Cultural
+                </div>
+                <div class="filter-tab" data-category="adventure" data-filter="adventure">
+                    <i class="fas fa-hiking"></i>
+                    Adventure
+                </div>
+                <div class="filter-tab" data-category="spiritual" data-filter="spiritual">
+                    <i class="fas fa-om"></i>
+                    Spiritual
+                </div>
+            </div>
+            
+            <div class="search-filters">
+                <input type="text" class="filter-input" id="destination-search" placeholder="Search destinations...">
+                <select class="filter-input" id="budget-filter">
+                    <option value="">Any Budget</option>
+                    <option value="budget">Budget (Under ₹500)</option>
+                    <option value="mid">Mid-range (₹500-₹1000)</option>
+                    <option value="luxury">Luxury (Above ₹1000)</option>
+                </select>
+                <select class="filter-input" id="duration-filter">
+                    <option value="">Any Duration</option>
+                    <option value="day">Day Trip</option>
+                    <option value="weekend">Weekend (2-3 days)</option>
+                    <option value="week">Week Long</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Animation -->
+    <div class="destinations-loading" id="loading">
+        <div class="loading-spinner"></div>
+        <p>Finding amazing destinations for you...</p>
+    </div>
+
+    <!-- Destinations Grid -->
+    <div class="destinations-grid" id="destinations-grid">
+        <!-- Mumbai -->
+        <div class="destination-card fade-in" data-category="cultural" data-budget="mid" data-duration="weekend">
+            <div class="destination-image" style="background-image: url('images/mumbai.jpg');">
+                <div class="destination-badge">Popular</div>
+                <div class="destination-rating">
+                    <i class="fas fa-star rating-star"></i>
+                    4.8
+                </div>
+            </div>
+            <div class="destination-content">
+                <div class="destination-header">
+                    <div>
+                        <h3 class="destination-title">Mumbai</h3>
+                        <p class="destination-subtitle">The City That Never Sleeps</p>
+                    </div>
+                    <div class="destination-price">
+                        <div class="price-from">Starting from</div>
+                        <div class="price-amount">₹299</div>
+                    </div>
+                </div>
+                
+                <p class="destination-description">
+                    From bustling markets to serene coastlines, Mumbai offers contrasts at every corner. Navigate through local trains, buses, and iconic black-yellow taxis.
+                </p>
+                
+                <div class="destination-features">
+                    <span class="feature-tag">Local Trains</span>
+                    <span class="feature-tag">Street Food</span>
+                    <span class="feature-tag">Bollywood</span>
+                    <span class="feature-tag">Gateway of India</span>
+                </div>
+                
+                <div class="destination-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">150+</span>
+                        <span class="stat-label">Routes</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">4.8</span>
+                        <span class="stat-label">Rating</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">2-3</span>
+                        <span class="stat-label">Days</span>
+                    </div>
+                </div>
+                
+                <div class="destination-actions">
+                    <a href="destination-detail.html?city=mumbai" class="btn-explore">
+                        <i class="fas fa-plane"></i>
+                        Explore Mumbai
+                    </a>
+                    <button class="btn-wishlist" onclick="toggleWishlist(this)">
+                        <i class="far fa-heart"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Goa -->
+        <div class="destination-card fade-in" data-category="beaches" data-budget="mid" data-duration="weekend">
+            <div class="destination-image" style="background-image: url('images/goa.jpg');">
+                <div class="destination-badge">Trending</div>
+                <div class="destination-rating">
+                    <i class="fas fa-star rating-star"></i>
+                    4.9
+                </div>
+            </div>
+            <div class="destination-content">
+                <div class="destination-header">
+                    <div>
+                        <h3 class="destination-title">Goa</h3>
+                        <p class="destination-subtitle">Where Time Moves with Tides</p>
+                    </div>
+                    <div class="destination-price">
+                        <div class="price-from">Starting from</div>
+                        <div class="price-amount">₹599</div>
+                    </div>
+                </div>
+                
+                <p class="destination-description">
+                    Sun, sand, and soul - experience Goa beyond beaches with our local transport guides and cultural immersion packages.
+                </p>
+                
+                <div class="destination-features">
+                    <span class="feature-tag">Beaches</span>
+                    <span class="feature-tag">Nightlife</span>
+                    <span class="feature-tag">Water Sports</span>
+                    <span class="feature-tag">Portuguese Heritage</span>
+                </div>
+                
+                <div class="destination-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">80+</span>
+                        <span class="stat-label">Routes</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">4.9</span>
+                        <span class="stat-label">Rating</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">3-5</span>
+                        <span class="stat-label">Days</span>
+                    </div>
+                </div>
+                
+                <div class="destination-actions">
+                    <a href="destination-detail.html?city=goa" class="btn-explore">
+                        <i class="fas fa-plane"></i>
+                        Explore Goa
+                    </a>
+                    <button class="btn-wishlist" onclick="toggleWishlist(this)">
+                        <i class="far fa-heart"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Manali -->
+        <div class="destination-card fade-in" data-category="mountains adventure" data-budget="mid" data-duration="weekend">
+            <div class="destination-image" style="background-image: url('images/manali.jpg');">
+                <div class="destination-badge">Adventure</div>
+                <div class="destination-rating">
+                    <i class="fas fa-star rating-star"></i>
+                    4.7
+                </div>
+            </div>
+            <div class="destination-content">
+                <div class="destination-header">
+                    <div>
+                        <h3 class="destination-title">Manali</h3>
+{{ ... }}
+                        <p class="destination-subtitle">Adventure in the Himalayas</p>
+                    </div>
+                    <div class="destination-price">
+                        <div class="price-from">Starting from</div>
+                        <div class="price-amount">₹899</div>
+                    </div>
+                </div>
+                
+                <p class="destination-description">
+                    Mountain adventures await in Manali. Scenic bus routes through valleys, rivers, and snow-capped peaks.
+                </p>
+                
+                <div class="destination-features">
+                    <span class="feature-tag">Trekking</span>
+                    <span class="feature-tag">Skiing</span>
+                    <span class="feature-tag">River Rafting</span>
+                    <span class="feature-tag">Valley Views</span>
+                </div>
+                
+                <div class="destination-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">45+</span>
+                        <span class="stat-label">Routes</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">4.7</span>
+                        <span class="stat-label">Rating</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">4-6</span>
+                        <span class="stat-label">Days</span>
+                    </div>
+                </div>
+                
+                <div class="destination-actions">
+                    <a href="destination-detail.html?city=manali" class="btn-explore">
+                        <i class="fas fa-plane"></i>
+                        Explore Manali
+                    </a>
+                    <button class="btn-wishlist" onclick="toggleWishlist(this)">
+                        <i class="far fa-heart"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Rajasthan -->
+        <div class="destination-card fade-in" data-category="cultural" data-budget="luxury" data-duration="week">
+            <div class="destination-image" style="background-image: url('images/rajasthan-palace.jpg');">
+                <div class="destination-badge">Royal</div>
+                <div class="destination-rating">
+                    <i class="fas fa-star rating-star"></i>
+                        <p class="destination-subtitle">Land of Kings</p>
+                    </div>
+                    <div class="destination-price">
+                        <div class="price-from">Starting from</div>
+                        <div class="price-amount">₹1,299</div>
+                    </div>
+                </div>
+                
+                <p class="destination-description">
+                    Royal heritage, desert safaris, and palatial experiences. Journey through the golden state with luxury and comfort.
+                </p>
+                
+                <div class="destination-features">
+                    <span class="feature-tag">Palaces</span>
+                    <span class="feature-tag">Desert Safari</span>
+                    <span class="feature-tag">Camel Rides</span>
+                    <span class="feature-tag">Folk Culture</span>
+                </div>
+                
+                <div class="destination-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">120+</span>
+                        <span class="stat-label">Routes</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">4.6</span>
+                        <span class="stat-label">Rating</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">7-10</span>
+                        <span class="stat-label">Days</span>
+                    </div>
+                </div>
+                
+                <div class="destination-actions">
+                    <a href="destination-detail.html?city=rajasthan" class="btn-explore">
+                        <i class="fas fa-plane"></i>
+                        Explore Rajasthan
+                    </a>
+                    <button class="btn-wishlist" onclick="toggleWishlist(this)">
+                        <i class="far fa-heart"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Kerala -->
+        <div class="destination-card fade-in" data-category="cultural beaches" data-budget="mid" data-duration="weekend">
+            <div class="destination-image">
+                <img src="images/kerala.jpg" alt="Kerala">
+                <div class="destination-badge">Eco-Friendly</div>
+                <div class="destination-rating">
+                    <i class="fas fa-star rating-star"></i>
+                    4.9
+                </div>
+            </div>
+            <div class="destination-content">
+                <div class="destination-header">
+                    <div>
+                        <h3 class="destination-title">Kerala</h3>
+                        <p class="destination-subtitle">God's Own Country</p>
+                    </div>
+                    <div class="destination-price">
+                        <div class="price-from">Starting from</div>
+                        <div class="price-amount">₹999</div>
+                    </div>
+                </div>
+                
+                <p class="destination-description">
+                    Experience the serene backwaters, lush green hills, and pristine beaches of Kerala.
+                </p>
+                
+                <div class="destination-features">
+                    <span class="feature-tag">Backwaters</span>
+                    <span class="feature-tag">Hill Stations</span>
+                    <span class="feature-tag">Beaches</span>
+                    <span class="feature-tag">Ayurveda</span>
+                </div>
+                
+                <div class="destination-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">60+</span>
+                        <span class="stat-label">Routes</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">4.8</span>
+                        <span class="stat-label">Rating</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">4-6</span>
+                        <span class="stat-label">Days</span>
+                    </div>
+                </div>
+                
+                <div class="destination-actions">
+                    <a href="destination-detail.html?city=kerala" class="btn-explore">
+                        <i class="fas fa-plane"></i>
+                        Explore Kerala
+                    </a>
+                    <button class="btn-details" onclick="showDestinationDetails('kerala')">
+                        <i class="fas fa-info-circle"></i>
+                        Details
+                    </button>
+                    <button class="btn-wishlist" onclick="toggleWishlist(this)">
+                        <i class="far fa-heart"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Kullu -->
+        <div class="destination-card fade-in" data-category="mountains adventure" data-budget="mid" data-duration="weekend">
+            <div class="destination-image" style="background-image: url('images/kullu.jpg');">
+                <div class="destination-badge">Adventure</div>
+                <div class="destination-rating">
+                    <i class="fas fa-star rating-star"></i>
+                    4.7
+                </div>
+            </div>
+            <div class="destination-content">
+                <div class="destination-header">
+                    <div>
+                        <h3 class="destination-title">Kullu</h3>
+                        <p class="destination-subtitle">Valley of Gods</p>
+                    </div>
+                    <div class="destination-price">
+                        <div class="price-from">Starting from</div>
+                        <div class="price-amount">₹799</div>
+                    </div>
+                </div>
+                
+                <p class="destination-description">
+                    Discover the enchanting valleys, rivers, and apple orchards of Kullu. Perfect for nature lovers and adventure seekers.
+                </p>
+                
+                <div class="destination-features">
+                    <span class="feature-tag">River Rafting</span>
+                    <span class="feature-tag">Apple Orchards</span>
+                    <span class="feature-tag">Mountain Views</span>
+                    <span class="feature-tag">Local Markets</span>
+                </div>
+                
+                <div class="destination-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">35+</span>
+                        <span class="stat-label">Routes</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">4.7</span>
+                        <span class="stat-label">Rating</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">3-5</span>
+                        <span class="stat-label">Days</span>
+                    </div>
+                </div>
+                
+                <div class="destination-actions">
+                    <a href="destination-detail.html?city=kullu" class="btn-explore">
+                        <i class="fas fa-plane"></i>
+                        Explore Kullu
+                    </a>
+                    <button class="btn-details" onclick="showDestinationDetails('kullu')">
+                        <i class="fas fa-info-circle"></i>
+                        Details
+                    </button>
+                    <button class="btn-wishlist" onclick="toggleWishlist(this)">
+                        <i class="far fa-heart"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Rishikesh -->
+        <div class="destination-card fade-in" data-category="mountains spiritual adventure" data-budget="budget" data-duration="weekend">
+            <div class="destination-image" style="background-image: url('images/rishikesh.jpg');">
+                <div class="destination-badge">Spiritual</div>
+                <div class="destination-rating">
+                    <i class="fas fa-star rating-star"></i>
+                    4.6
+                </div>
+            </div>
+            <div class="destination-content">
+                <div class="destination-header">
+                    <div>
+                        <h3 class="destination-title">Rishikesh</h3>
+                        <p class="destination-subtitle">Yoga Capital of the World</p>
+                    </div>
+                    <div class="destination-price">
+                        <div class="price-from">Starting from</div>
+                        <div class="price-amount">₹399</div>
+                    </div>
+                </div>
+                
+                <p class="destination-description">
+                    Find inner peace and adventure in Rishikesh. From yoga retreats to white water rafting in the holy Ganges.
+                </p>
+                
+                <div class="destination-features">
+                    <span class="feature-tag">Yoga Centers</span>
+                    <span class="feature-tag">River Rafting</span>
+                    <span class="feature-tag">Ashrams</span>
+                    <span class="feature-tag">Meditation</span>
+                </div>
+                
+                <div class="destination-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">50+</span>
+                        <span class="stat-label">Routes</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">4.6</span>
+                        <span class="stat-label">Rating</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">2-4</span>
+                        <span class="stat-label">Days</span>
+                    </div>
+                </div>
+                
+                <div class="destination-actions">
+                    <a href="destination-detail.html?city=rishikesh" class="btn-explore">
+                        <i class="fas fa-plane"></i>
+                        Explore Rishikesh
+                    </a>
+                    <button class="btn-details" onclick="showDestinationDetails('rishikesh')">
+                        <i class="fas fa-info-circle"></i>
+                        Details
+                    </button>
+                    <button class="btn-wishlist" onclick="toggleWishlist(this)">
+                        <i class="far fa-heart"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Shimla -->
+        <div class="destination-card fade-in" data-category="mountains adventure" data-budget="mid" data-duration="weekend">
+            <div class="destination-image" style="background-image: url('images/shimla.jpg');">
+                <div class="destination-badge">Hill Station</div>
+                <div class="destination-rating">
+                    <i class="fas fa-star rating-star"></i>
+                    4.8
+                </div>
+            </div>
+            <div class="destination-content">
+                <div class="destination-header">
+                    <div>
+                        <h3 class="destination-title">Shimla</h3>
+                        <p class="destination-subtitle">Queen of Hills</p>
+                    </div>
+                    <div class="destination-price">
+                        <div class="price-from">Starting from</div>
+                        <div class="price-amount">₹699</div>
+                    </div>
+                </div>
+                
+                <p class="destination-description">
+                    Experience colonial charm and mountain beauty in Shimla. Ride the toy train and explore the mall road.
+                </p>
+                
+                <div class="destination-features">
+                    <span class="feature-tag">Toy Train</span>
+                    <span class="feature-tag">Mall Road</span>
+                    <span class="feature-tag">Colonial Architecture</span>
+                    <span class="feature-tag">Mountain Views</span>
+                </div>
+                
+                <div class="destination-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">40+</span>
+                        <span class="stat-label">Routes</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">4.8</span>
+                        <span class="stat-label">Rating</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">3-4</span>
+                        <span class="stat-label">Days</span>
+                    </div>
+                </div>
+                
+                <div class="destination-actions">
+                    <a href="destination-detail.html?city=shimla" class="btn-explore">
+                        <i class="fas fa-plane"></i>
+                        Explore Shimla
+                    </a>
+                    <button class="btn-details" onclick="showDestinationDetails('shimla')">
+                        <i class="fas fa-info-circle"></i>
+                        Details
+                    </button>
+                    <button class="btn-wishlist" onclick="toggleWishlist(this)">
+                        <i class="far fa-heart"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Srinagar -->
+        <div class="destination-card fade-in" data-category="mountains cultural" data-budget="luxury" data-duration="week">
+            <div class="destination-image" style="background-image: url('images/srinagar.jpg');">
+                <div class="destination-badge">Paradise</div>
+                <div class="destination-rating">
+                    <i class="fas fa-star rating-star"></i>
+                    4.9
+                </div>
+            </div>
+            <div class="destination-content">
+                <div class="destination-header">
+                    <div>
+                        <h3 class="destination-title">Srinagar</h3>
+                        <p class="destination-subtitle">Venice of the East</p>
+                    </div>
+                    <div class="destination-price">
+                        <div class="price-from">Starting from</div>
+                        <div class="price-amount">₹1,199</div>
+                    </div>
+                </div>
+                
+                <p class="destination-description">
+                    Float on Dal Lake in traditional houseboats and explore Mughal gardens in Kashmir's summer capital.
+                </p>
+                
+                <div class="destination-features">
+                    <span class="feature-tag">Houseboats</span>
+                    <span class="feature-tag">Dal Lake</span>
+                    <span class="feature-tag">Mughal Gardens</span>
+                    <span class="feature-tag">Shikara Rides</span>
+                </div>
+                
+                <div class="destination-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">25+</span>
+                        <span class="stat-label">Routes</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">4.9</span>
+                        <span class="stat-label">Rating</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">5-7</span>
+                        <span class="stat-label">Days</span>
+                    </div>
+                </div>
+                
+                <div class="destination-actions">
+                    <a href="destination-detail.html?city=srinagar" class="btn-explore">
+                        <i class="fas fa-plane"></i>
+                        Explore Srinagar
+                    </a>
+                    <button class="btn-details" onclick="showDestinationDetails('srinagar')">
+                        <i class="fas fa-info-circle"></i>
+                        Details
+                    </button>
+                    <button class="btn-wishlist" onclick="toggleWishlist(this)">
+                        <i class="far fa-heart"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Gokarna -->
+        <div class="destination-card fade-in" data-category="beaches spiritual" data-budget="budget" data-duration="weekend">
+            <div class="destination-image" style="background-image: url('images/gokarna.jpg');">
+                <div class="destination-badge">Serene</div>
+                <div class="destination-rating">
+                    <i class="fas fa-star rating-star"></i>
+                    4.5
+                </div>
+            </div>
+            <div class="destination-content">
+                <div class="destination-header">
+                    <div>
+                        <h3 class="destination-title">Gokarna</h3>
+                        <p class="destination-subtitle">Beach Paradise</p>
+                    </div>
+                    <div class="destination-price">
+                        <div class="price-from">Starting from</div>
+                        <div class="price-amount">₹299</div>
+                    </div>
+                </div>
+                
+                <p class="destination-description">
+                    Discover pristine beaches, ancient temples, and serene vibes in this coastal Karnataka gem.
+                </p>
+                
+                <div class="destination-features">
+                    <span class="feature-tag">Pristine Beaches</span>
+                    <span class="feature-tag">Ancient Temples</span>
+                    <span class="feature-tag">Water Sports</span>
+                    <span class="feature-tag">Beach Trekking</span>
+                </div>
+                
+                <div class="destination-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">30+</span>
+                        <span class="stat-label">Routes</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">4.5</span>
+                        <span class="stat-label">Rating</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">2-3</span>
+                        <span class="stat-label">Days</span>
+                    </div>
+                </div>
+                
+                <div class="destination-actions">
+                    <a href="destination-detail.html?city=gokarna" class="btn-explore">
+                        <i class="fas fa-plane"></i>
+                        Explore Gokarna
+                    </a>
+                    <button class="btn-details" onclick="showDestinationDetails('gokarna')">
+                        <i class="fas fa-info-circle"></i>
+                        Details
+                    </button>
+                    <button class="btn-wishlist" onclick="toggleWishlist(this)">
+                        <i class="far fa-heart"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pondicherry -->
+        <div class="destination-card fade-in" data-category="beaches cultural" data-budget="mid" data-duration="weekend">
+            <div class="destination-image" style="background-image: url('images/pondicherry.jpg');">
+                <div class="destination-badge">French Colony</div>
+                <div class="destination-rating">
+                    <i class="fas fa-star rating-star"></i>
+                    4.6
+                </div>
+            </div>
+            <div class="destination-content">
+                <div class="destination-header">
+                    <div>
+                        <h3 class="destination-title">Pondicherry</h3>
+                        <p class="destination-subtitle">French Riviera of the East</p>
+                    </div>
+                    <div class="destination-price">
+                        <div class="price-from">Starting from</div>
+                        <div class="price-amount">₹499</div>
+                    </div>
+                </div>
+                
+                <p class="destination-description">
+                    Experience French colonial charm, pristine beaches, and spiritual ashrams in this unique coastal town.
+                </p>
+                
+                <div class="destination-features">
+                    <span class="feature-tag">French Architecture</span>
+                    <span class="feature-tag">Pristine Beaches</span>
+                    <span class="feature-tag">Ashrams</span>
+                    <span class="feature-tag">Seafood</span>
+                </div>
+                
+                <div class="destination-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">45+</span>
+                        <span class="stat-label">Routes</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">4.6</span>
+                        <span class="stat-label">Rating</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">2-4</span>
+                        <span class="stat-label">Days</span>
+                    </div>
+                </div>
+                
+                <div class="destination-actions">
+                    <a href="destination-detail.html?city=pondicherry" class="btn-explore">
+                        <i class="fas fa-plane"></i>
+                        Explore Pondicherry
+                    </a>
+                    <button class="btn-details" onclick="showDestinationDetails('pondicherry')">
+                        <i class="fas fa-info-circle"></i>
+                        Details
+                    </button>
+                    <button class="btn-wishlist" onclick="toggleWishlist(this)">
+                        <i class="far fa-heart"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Andaman Islands -->
+        <div class="destination-card fade-in" data-category="beaches adventure" data-budget="luxury" data-duration="week">
+            <div class="destination-image" style="background-image: url('images/andaman.jpg');">
+                <div class="destination-badge">Island Paradise</div>
+                <div class="destination-rating">
+                    <i class="fas fa-star rating-star"></i>
+                    4.8
+                </div>
+            </div>
+            <div class="destination-content">
+                <div class="destination-header">
+                    <div>
+                        <h3 class="destination-title">Andaman Islands</h3>
+                        <p class="destination-subtitle">Emerald Islands</p>
+                    </div>
+                    <div class="destination-price">
+                        <div class="price-from">Starting from</div>
+                        <div class="price-amount">₹1,499</div>
+                    </div>
+                </div>
+                
+                <p class="destination-description">
+                    Crystal clear waters, coral reefs, and untouched beaches await in this tropical island paradise.
+                </p>
+                
+                <div class="destination-features">
+                    <span class="feature-tag">Scuba Diving</span>
+                    <span class="feature-tag">Snorkeling</span>
+                    <span class="feature-tag">Coral Reefs</span>
+                    <span class="feature-tag">Island Hopping</span>
+                </div>
+                
+                <div class="destination-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">20+</span>
+                        <span class="stat-label">Routes</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">4.8</span>
+                        <span class="stat-label">Rating</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">5-7</span>
+                        <span class="stat-label">Days</span>
+                    </div>
+                </div>
+                
+                <div class="destination-actions">
+                    <a href="destination-detail.html?city=andaman" class="btn-explore">
+                        <i class="fas fa-plane"></i>
+                        Explore Andaman
+                    </a>
+                    <button class="btn-details" onclick="showDestinationDetails('andaman')">
+                        <i class="fas fa-info-circle"></i>
+                        Details
+                    </button>
+                    <button class="btn-wishlist" onclick="toggleWishlist(this)">
+                        <i class="far fa-heart"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Ladakh -->
+        <div class="destination-card fade-in" data-category="mountains adventure" data-budget="luxury" data-duration="week">
+            <div class="destination-image" style="background-image: url('images/ladakh.jpg');">
+                <div class="destination-badge">Cold Desert</div>
+                <div class="destination-rating">
+                    <i class="fas fa-star rating-star"></i>
+                    4.9
+                </div>
+            </div>
+            <div class="destination-content">
+                <div class="destination-header">
+                    <div>
+                        <h3 class="destination-title">Ladakh</h3>
+                        <p class="destination-subtitle">Land of High Passes</p>
+                    </div>
+                    <div class="destination-price">
+                        <div class="price-from">Starting from</div>
+                        <div class="price-amount">₹1,799</div>
+                    </div>
+                </div>
+                
+                <p class="destination-description">
+                    Experience breathtaking landscapes, Buddhist monasteries, and adventure in India's cold desert region.
+                </p>
+                
+                <div class="destination-features">
+                    <span class="feature-tag">Monasteries</span>
+                    <span class="feature-tag">High Altitude Lakes</span>
+                    <span class="feature-tag">Mountain Passes</span>
+                    <span class="feature-tag">Star Gazing</span>
+                </div>
+                
+                <div class="destination-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">15+</span>
+                        <span class="stat-label">Routes</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">4.9</span>
+                        <span class="stat-label">Rating</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">7-10</span>
+                        <span class="stat-label">Days</span>
+                    </div>
+                </div>
+                
+                <div class="destination-actions">
+                    <a href="destination-detail.html?city=ladakh" class="btn-explore">
+                        <i class="fas fa-plane"></i>
+                        Explore Ladakh
+                    </a>
+                    <button class="btn-details" onclick="showDestinationDetails('ladakh')">
+                        <i class="fas fa-info-circle"></i>
+                        Details
+                    </button>
+                    <button class="btn-wishlist" onclick="toggleWishlist(this)">
+                        <i class="far fa-heart"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Jaipur -->
+        <div class="destination-card fade-in" data-category="cultural" data-budget="mid" data-duration="weekend">
+            <div class="destination-image" style="background-image: url('images/jaipur.jpg');">
+                <div class="destination-badge">Pink City</div>
+                <div class="destination-rating">
+                    <i class="fas fa-star rating-star"></i>
+                    4.7
+                </div>
+            </div>
+            <div class="destination-content">
+                <div class="destination-header">
+                    <div>
+                        <h3 class="destination-title">Jaipur</h3>
+                        <p class="destination-subtitle">Pink City of Rajasthan</p>
+                    </div>
+                    <div class="destination-price">
+                        <div class="price-from">Starting from</div>
+                        <div class="price-amount">₹699</div>
+                    </div>
+                </div>
+                
+                <p class="destination-description">
+                    Explore magnificent palaces, colorful markets, and royal heritage in the capital of Rajasthan.
+                </p>
+                
+                <div class="destination-features">
+                    <span class="feature-tag">City Palace</span>
+                    <span class="feature-tag">Hawa Mahal</span>
+                    <span class="feature-tag">Amber Fort</span>
+                    <span class="feature-tag">Jewelry Markets</span>
+                </div>
+                
+                <div class="destination-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">80+</span>
+                        <span class="stat-label">Routes</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">4.7</span>
+                        <span class="stat-label">Rating</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">3-5</span>
+                        <span class="stat-label">Days</span>
+                    </div>
+                </div>
+                
+                <div class="destination-actions">
+                    <a href="destination-detail.html?city=jaipur" class="btn-explore">
+                        <i class="fas fa-plane"></i>
+                        Explore Jaipur
+                    </a>
+                    <button class="btn-details" onclick="showDestinationDetails('jaipur')">
+                        <i class="fas fa-info-circle"></i>
+                        Details
+                    </button>
+                    <button class="btn-wishlist" onclick="toggleWishlist(this)">
+                        <i class="far fa-heart"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Varanasi -->
+        <div class="destination-card fade-in" data-category="cultural spiritual" data-budget="budget" data-duration="weekend">
+            <div class="destination-image" style="background-image: url('images/varanasi.jpg');">
+                <div class="destination-badge">Spiritual Capital</div>
+                <div class="destination-rating">
+                    <i class="fas fa-star rating-star"></i>
+                    4.6
+                </div>
+            </div>
+            <div class="destination-content">
+                <div class="destination-header">
+                    <div>
+                        <h3 class="destination-title">Varanasi</h3>
+                        <p class="destination-subtitle">City of Light</p>
+                    </div>
+                    <div class="destination-price">
+                        <div class="price-from">Starting from</div>
+                        <div class="price-amount">₹399</div>
+                    </div>
+                </div>
+                
+                <p class="destination-description">
+                    Experience the spiritual heart of India with Ganga aarti, ancient temples, and boat rides on the holy river.
+                </p>
+                
+                <div class="destination-features">
+                    <span class="feature-tag">Ganga Aarti</span>
+                    <span class="feature-tag">Ancient Temples</span>
+                    <span class="feature-tag">Boat Rides</span>
+                    <span class="feature-tag">Silk Weaving</span>
+                </div>
+                
+                <div class="destination-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">70+</span>
+                        <span class="stat-label">Routes</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">4.6</span>
+                        <span class="stat-label">Rating</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">2-4</span>
+                        <span class="stat-label">Days</span>
+                    </div>
+                </div>
+                
+                <div class="destination-actions">
+                    <a href="destination-detail.html?city=varanasi" class="btn-explore">
+                        <i class="fas fa-plane"></i>
+                        Explore Varanasi
+                    </a>
+                    <button class="btn-details" onclick="showDestinationDetails('varanasi')">
+                        <i class="fas fa-info-circle"></i>
+                        Details
+                    </button>
+                    <button class="btn-wishlist" onclick="toggleWishlist(this)">
+                        <i class="far fa-heart"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Hampi -->
+        <div class="destination-card fade-in" data-category="cultural adventure" data-budget="budget" data-duration="weekend">
+            <div class="destination-image" style="background-image: url('images/hampi.jpg');">
+                <div class="destination-badge">Ancient Ruins</div>
+                <div class="destination-rating">
+                    <i class="fas fa-star rating-star"></i>
+                    4.8
+                </div>
+            </div>
+            <div class="destination-content">
+                <div class="destination-header">
+                    <div>
+                        <h3 class="destination-title">Hampi</h3>
+                        <p class="destination-subtitle">Forgotten Empire</p>
+                    </div>
+                    <div class="destination-price">
+                        <div class="price-from">Starting from</div>
+                        <div class="price-amount">₹349</div>
+                    </div>
+                </div>
+                
+                <p class="destination-description">
+                    Explore the magnificent ruins of the Vijayanagara Empire amidst boulder-strewn landscapes.
+                </p>
+                
+                <div class="destination-features">
+                    <span class="feature-tag">Ancient Ruins</span>
+                    <span class="feature-tag">Rock Climbing</span>
+                    <span class="feature-tag">Coracle Rides</span>
+                    <span class="feature-tag">Sunset Views</span>
+                </div>
+                
+                <div class="destination-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">40+</span>
+                        <span class="stat-label">Routes</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">4.8</span>
+                        <span class="stat-label">Rating</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">2-3</span>
+                        <span class="stat-label">Days</span>
+                    </div>
+                </div>
+                
+                <div class="destination-actions">
+                    <a href="destination-detail.html?city=hampi" class="btn-explore">
+                        <i class="fas fa-plane"></i>
+                        Explore Hampi
+                    </a>
+                    <button class="btn-details" onclick="showDestinationDetails('hampi')">
+                        <i class="fas fa-info-circle"></i>
+                        Details
+                    </button>
+                    <button class="btn-wishlist" onclick="toggleWishlist(this)">
+                        <i class="far fa-heart"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dharamshala -->
+        <div class="destination-card fade-in" data-category="mountains spiritual" data-budget="mid" data-duration="weekend">
+            <div class="destination-image" style="background-image: url('images/dharamshala.jpg');">
+                <div class="destination-badge">Little Tibet</div>
+                <div class="destination-rating">
+                    <i class="fas fa-star rating-star"></i>
+                    4.7
+                </div>
+            </div>
+            <div class="destination-content">
+                <div class="destination-header">
+                    <div>
+                        <h3 class="destination-title">Dharamshala</h3>
+                        <p class="destination-subtitle">Home of Dalai Lama</p>
+                    </div>
+                    <div class="destination-price">
+                        <div class="price-from">Starting from</div>
+                        <div class="price-amount">₹599</div>
+                    </div>
+                </div>
+                
+                <p class="destination-description">
+                    Find peace in the Himalayan foothills with Tibetan monasteries and breathtaking mountain views.
+                </p>
+                
+                <div class="destination-features">
+                    <span class="feature-tag">Tibetan Monasteries</span>
+                    <span class="feature-tag">Tea Gardens</span>
+                    <span class="feature-tag">Meditation Centers</span>
+                    <span class="feature-tag">Mountain Views</span>
+                </div>
+                
+                <div class="destination-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">35+</span>
+                        <span class="stat-label">Routes</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">4.7</span>
+                        <span class="stat-label">Rating</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">3-5</span>
+                        <span class="stat-label">Days</span>
+                    </div>
+                </div>
+                
+                <div class="destination-actions">
+                    <a href="destination-detail.html?city=dharamshala" class="btn-explore">
+                        <i class="fas fa-plane"></i>
+                        Explore Dharamshala
+                    </a>
+                    <button class="btn-details" onclick="showDestinationDetails('dharamshala')">
+                        <i class="fas fa-info-circle"></i>
+                        Details
+                    </button>
+                    <button class="btn-wishlist" onclick="toggleWishlist(this)">
+                        <i class="far fa-heart"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-about">
+                    <h3>WanderWave</h3>
+                    <p>Discover the most amazing destinations with us. Your perfect travel experience starts here.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="#">Destinations</a></li>
+                        <li><a href="#">Tours</a></li>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h4>Contact Us</h4>
+                    <p><i class="fas fa-map-marker-alt"></i> 123 Travel Street, Wander City</p>
+                    <p><i class="fas fa-phone"></i> +1 234 567 8900</p>
+                    <p><i class="fas fa-envelope"></i> info@wanderwave.com</p>
+                </div>
+                <div class="footer-newsletter">
+                    <h4>Newsletter</h4>
+                    <p>Subscribe for travel inspiration and exclusive offers.</p>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Your email address" required>
+                        <button type="submit" class="btn">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 WanderWave. All rights reserved.</p>
+                <div class="footer-legal">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Cookies</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Newsletter form submission
+            const newsletterForm = document.querySelector('.newsletter-form');
+            if (newsletterForm) {
+                newsletterForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    const emailInput = this.querySelector('input[type="email"]');
+                    if (emailInput && emailInput.value) {
+                        // Show newsletter success popup
+                        document.getElementById('newsletter-popup').style.display = 'flex';
+                        this.reset();
+                    }
+                });
+            
+            // Close popup when clicking outside
+            document.getElementById('newsletter-popup').addEventListener('click', function(e) {
+                if (e.target === this) {
+                    this.style.display = 'none';
+                }
+            });
+            
+            // Wishlist functionality
+            window.toggleWishlist = function(button) {
+                button.classList.toggle('active');
+                const icon = button.querySelector('i');
+                if (button.classList.contains('active')) {
+                    icon.classList.remove('far');
+                    icon.classList.add('fas');
+                    // Add to wishlist functionality
+                } else {
+                    icon.classList.remove('fas');
+                    icon.classList.add('far');
+                    // Remove from wishlist functionality
+                }
+            };
+        });
+    </script>
+
+    <!-- Auth Popup -->
+    <div class="auth-overlay">
+        <div class="auth-popup">
+            <button class="close-auth">&times;</button>
+            <div class="auth-tabs">
+                <div class="auth-tab active" id="login-tab">Login</div>
+                <div class="auth-tab" id="signup-tab">Sign Up</div>
+            </div>
+
+            <!-- Login Form -->
+            <form id="login-form" class="auth-form active">
+                <div class="form-group">
+                    <label for="login-email">Email</label>
+                    <input type="email" id="login-email" placeholder="Enter your email" required>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" placeholder="Enter your password" required>
+                </div>
+                <button type="submit" class="auth-btn">Login</button>
+                <div class="auth-footer">
+                    Don't have an account? <a href="#" id="switch-to-signup">Sign up</a>
+                </div>
+                <div class="social-login">
+                    <span>Or login with</span>
+                    <div class="social-buttons">
+                        <button type="button" class="social-btn">
+                            <i class="fab fa-google"></i>
+                        </button>
+                        <button type="button" class="social-btn">
+                            <i class="fab fa-facebook-f"></i>
+                        </button>
+                        <button type="button" class="social-btn">
+                            <i class="fab fa-apple"></i>
+                        </button>
+                    </div>
+                </div>
+            </form>
+
+            <!-- Signup Form -->
+            <form id="signup-form" class="auth-form">
+                <div class="form-group">
+                    <label for="signup-name">Full Name</label>
+                    <input type="text" id="signup-name" placeholder="Enter your full name" required>
+                </div>
+                <div class="form-group">
+                    <label for="signup-email">Email</label>
+                    <input type="email" id="signup-email" placeholder="Enter your email" required>
+                </div>
+                <div class="form-group">
+                    <label for="signup-password">Password</label>
+                    <input type="password" id="signup-password" placeholder="Create a password" required>
+                </div>
+                <div class="form-group">
+                    <label for="signup-confirm-password">Confirm Password</label>
+                    <input type="password" id="signup-confirm-password" placeholder="Confirm your password" required>
+                </div>
+                <button type="submit" class="auth-btn">Create Account</button>
+                <div class="auth-footer">
+                    Already have an account? <a href="#" id="switch-to-login">Login</a>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Newsletter Success Popup -->
+    <div class="newsletter-popup" id="newsletter-popup">
+        <div class="newsletter-popup-content">
+            <button class="newsletter-popup-close">&times;</button>
+            <div class="newsletter-popup-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h3>🎉 Welcome to WanderWave!</h3>
+            <p>Thank you for subscribing to our newsletter! Here's what you can expect:</p>
+            <div class="newsletter-updates">
+                <div class="update-item">
+                    <i class="fas fa-plane"></i>
+                    <span>Exclusive travel deals & discounts</span>
+                </div>
+                <div class="update-item">
+                    <i class="fas fa-map-marked-alt"></i>
+                    <span>Hidden gems & local recommendations</span>
+                </div>
+                <div class="update-item">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span>Upcoming destination launches</span>
+                </div>
+                <div class="update-item">
+                    <i class="fas fa-gift"></i>
+                    <span>Special offers for subscribers</span>
+                </div>
+            </div>
+            <button class="newsletter-popup-btn" onclick="closeNewsletterPopup()">Start Exploring</button>
+        </div>
+    </div>
